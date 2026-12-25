@@ -1,0 +1,2 @@
+-keep class tw.chris.duobox.Native { *; }
+-keep class tw.chris.duobox.Progress { *; }

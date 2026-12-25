@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1200 370" width="1200" height="370" role="img" aria-labelledby="title desc">
+<title id="title">天台 Rooftop</title>
+<desc id="desc">維港暮色中，兩個人站在天台，交接一只黃色公文袋。</desc>
+<defs>
+  <linearGradient id="sky" x2="0" y2="1">
+    <stop stop-color="#123151"/><stop offset=".42" stop-color="#428498"/>
+    <stop offset=".67" stop-color="#e3b295"/><stop offset="1" stop-color="#fa9759"/>
+  </linearGradient>
+  <linearGradient id="shade"><stop stop-color="#091b34"/><stop offset="1" stop-color="#0d324a" stop-opacity="0"/></linearGradient>
+  <pattern id="windows" width="28" height="24" patternUnits="userSpaceOnUse">
+    <path d="M0 1h11m5 0h4M0 8h5m10 0h13M5 16h12" stroke="#8ccbd1" stroke-width="2.4" opacity=".48"/>
+    <path d="M0 16h3m18 0h7M7 8h4" stroke="#ffd394" stroke-width="2.6"/>
+  </pattern>
+  <g id="tower">
+    <path fill="#17445a" d="M0 0h35v220H0z"/><path fill="url(#windows)" d="M2 3h31v216H2z"/>
+    <path fill="#14334d" d="M35 0l12 5v215H35zM6 0v-5h22v5"/>
+  </g>
+  <g id="rail" stroke="#0a2038" fill="none">
+    <path d="M0 265H180M0 289H180" stroke-width="4"/><path d="M2 264v56m88-56v56" stroke-width="5"/>
+  </g>
+</defs>
+<rect width="1200" height="370" fill="url(#sky)"/>
+<circle cx="811" cy="199" r="87" fill="#ffdfb3" opacity=".24"/>
+<circle cx="811" cy="199" r="63" fill="#ffe8bc"/>
+<path d="M384 142l340-18-111 10 131 1-208 7zm464-60 226-23-77 14 184-9-241 20zm-95 95 129-8 65 4-115 3zm-63 21 103 1-110 4z" fill="#ffceaa" opacity=".4"/>
+<path d="M0 260l177-55 72 13 124-56 19 9 31-9 104 38 68-16 114 45 118 5 67-18 87-48 60-16 67-36 92 35v165H0z" fill="#437184"/>
+<path d="M290 274l263-67 81 23 86 12 114 14 91-23 42-1 182-47 51 9v109H290z" fill="#285872"/>
+<path d="M0 272h1200v57H0z" fill="#568597"/>
+<path d="M426 279h235m-175 5h72m17 8h36m197-14h103m-82 7h51m-378 14h148m230-1h126" stroke="#fdc39a" stroke-width="3" opacity=".67"/>
+<g opacity=".78">
+  <use xlink:href="#tower" transform="translate(395 172) scale(.83 .46)"/>
+  <use xlink:href="#tower" transform="translate(445 213) scale(.45 .28)"/>
+  <use xlink:href="#tower" transform="translate(466 189) scale(.53 .38)"/>
+  <use xlink:href="#tower" transform="translate(490 152) scale(.55 .55)"/>
+  <use xlink:href="#tower" transform="translate(515 194) scale(.55 .36)"/>
+  <use xlink:href="#tower" transform="translate(548 225) scale(.52 .23)"/>
+  <use xlink:href="#tower" transform="translate(590 188) scale(.66 .40)"/>
+  <use xlink:href="#tower" transform="translate(626 210) scale(.48 .29)"/>
+  <use xlink:href="#tower" transform="translate(662 237) scale(.7 .18)"/>
+  <use xlink:href="#tower" transform="translate(944 208) scale(.55 .30)"/>
+  <use xlink:href="#tower" transform="translate(969 177) scale(.56 .45)"/>
+</g>
+<path d="M539 77v39m9-34v50" stroke="#173950" stroke-width="2"/>
+<path d="M528 273V109l34 24v28l17 15v97" fill="#153e55"/>
+<path d="M528 109l34 52-34 39 34 44m0-111v138m-34-118 34 46-34 44 28 29m-28-72 51-24-17 24 17 20-17 24" fill="none" stroke="#89deeb" stroke-width="2"/>
+<use xlink:href="#tower" x="1004" y="134"/><use xlink:href="#tower" x="1041" y="192"/>
+<path d="M1097 304V106l9-29h8V55h6v22h12l9 29v198Z" fill="#14354b"/>
+<path d="M1102 109h33v194h-33z" fill="url(#windows)"/>
+<path d="M1100 266V110l10-27h18l10 27v157" fill="none" stroke="#ffa988" stroke-width="3"/>
+<use xlink:href="#tower" x="1142" y="151"/><use xlink:href="#tower" x="1170" y="115"/>
+<rect width="700" height="370" fill="url(#shade)"/>
+<g fill="#091e34">
+  <path d="M0 306h408v-64h68v64h237v16h225v-17h262v65H0z"/>
+  <path d="M380 230h108v13H380zm50 0V119h3v111zm-33-87h74v3h-74zm7 12h58v3h-58zm10 13h37v3h-37z"/>
+  <path d="M405 144v-8h3v18h-3zm17 0v-8h3v18h-3zm17 0v-8h3v18h-3zm17 0v-8h3v18h-3z"/>
+  <use xlink:href="#rail" x="470"/><use xlink:href="#rail" x="935"/><use xlink:href="#rail" x="1115"/>
+  <path d="M650 263h49v4h-49zm0 24h49v4h-49zm38-23h5v53h-5zM959 253h137v64H959z"/>
+  <path d="M204 0q90 45 228 140Q557 218 693 0M1118 0q-44 100-132 77Q931 60 887 0" stroke="#061e32" stroke-width="2" fill="none" opacity=".6"/>
+</g>
+<path d="M970 266h113m-113 7h113m-113 7h113m-113 7h113" stroke="#315066" stroke-width="3"/>
+<!-- Two original silhouettes and the handover -->
+<g fill="#071728">
+  <path d="M714 319l6-63 1-29-7 2 4-61 9-20 14-7 1-9q-15-19-6-28 6-10 28-4l5 6-4 6 1 9 4 6-4 1-2 9-10 1 1 8 9 13 10 33 23 4-1 10-35-1-4-8 7 38-4 1 7 76 12 6 1 5h-27l-12-76-7 67 9 5v4h-31z"/>
+  <path d="M870 145l-1-9-11 1-2-9-5-2 5-10-2-10q2-10 17-11 21-2 22 14l-5 20-6 8 2 8 14 10 6 10 5 71-8-1 8 81 8 5v4h-26l-14-84-10 76 6 5v4h-31l1-5 9-6 4-78-7 1 6-47-8 11-27 5-2-10 21-9 17-32z"/>
+</g>
+<path d="M719 208l10-47 14-11 14 45 1 17-13-15m138-52-13 12-10 50 9-22 5-27z" fill="#223b4d"/>
+<path d="M863 146l8 12-12 36 1-35z" fill="#fae7c0"/>
+<path d="M789 193l38-6 4 27-38 6z" fill="#ffb34f" stroke="#172234" stroke-width="2"/>
+<path d="M790 195l21 9 16-15" fill="none" stroke="#91553b" stroke-width="2"/>
+<path d="M780 195l15-1 6 4-9 6-12-1zm48-2-6 3-4 6 8 1 7-4z" fill="#071728"/>
+<path d="M694 327h234l-15 6-62 3-43 8-86-5 52-3z" fill="#061629"/>
+<!-- Hand-lettered title -->
+<g transform="translate(61 86) skewX(-5)" fill="#fff4df">
+  <path d="M14 4h98l11 15H13zM4 48h122l10 16H0zM58 14h21l-6 49Q66 110 3 135l-5-12q48-25 54-64zM74 55q17 43 65 58l-14 21Q83 117 63 66Z"/>
+  <path fill-rule="evenodd" d="M202 0h25l-40 45 69-6-16-20 14-7 39 43-17 13-11-16-109 14-4-18 12-3zM168 75h109v60h-20v-6h-69v6h-20zm20 15v24h69V90Z"/>
+</g>
+<text x="61" y="278" font-family="Georgia,DejaVu Serif,serif" font-size="46" letter-spacing="5" font-style="italic" fill="#ffc278">Rooftop</text>
+</svg>

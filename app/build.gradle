@@ -1,0 +1,53 @@
+plugins {
+    id 'com.android.application'
+    id 'org.jetbrains.kotlin.plugin.compose'
+}
+
+android {
+    namespace 'tw.chris.duobox'
+    compileSdk 36
+    ndkVersion '28.0.13004108'
+    defaultConfig {
+        applicationId 'tw.chris.duobox'
+        minSdk 30
+        targetSdk 36
+        versionCode 3
+        versionName '1.2.0'
+        ndk { abiFilters 'arm64-v8a', 'x86_64' }
+    }
+    buildFeatures { compose true }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+    packaging { jniLibs.useLegacyPackaging = true }
+    buildTypes {
+        release {
+            minifyEnabled true
+            shrinkResources true
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'rules.pro'
+        }
+    }
+}
+dependencies {
+    implementation platform('androidx.compose:compose-bom:2025.12.01')
+    implementation 'androidx.compose.ui:ui'
+    implementation 'androidx.compose.foundation:foundation'
+    implementation 'androidx.compose.material3:material3'
+    implementation 'androidx.compose.material:material-icons-extended:1.7.5'
+    implementation 'androidx.activity:activity-compose:1.12.2'
+    implementation 'androidx.lifecycle:lifecycle-viewmodel-compose:2.10.0'
+    implementation 'androidx.media3:media3-transformer:1.9.2'
+    implementation 'androidx.media3:media3-effect:1.9.2'
+    testImplementation 'junit:junit:4.13.2'
+}
+def jniDir = layout.buildDirectory.dir('rust')
+def nativeLibs = tasks.register('nativeLibs', Exec) {
+    workingDir rootDir
+    commandLine 'bash', 'tools/native.sh'
+    inputs.files(rootProject.fileTree('core') { include 'Cargo.*', 'src/**' })
+    inputs.file(rootProject.file('tools/native.sh'))
+    outputs.dir(jniDir)
+}
+android.sourceSets.main.jniLibs.srcDir(jniDir.get().asFile)
+tasks.named('preBuild').configure { dependsOn nativeLibs }

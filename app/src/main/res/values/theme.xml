@@ -1,0 +1,11 @@
+<resources>
+    <style name="Theme.Rooftop" parent="android:style/Theme.Material.Light.NoActionBar">
+        <item name="android:fontFamily">sans</item>
+        <item name="android:windowBackground">#F6F7FC</item>
+        <item name="android:windowActionModeOverlay">true</item>
+        <item name="android:windowNoTitle">true</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:colorAccent">#4A50CD</item>
+    </style>
+    <color name="ink">#4146BB</color>
+</resources>

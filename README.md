@@ -24,6 +24,12 @@
 | **[《龍虎風雲》](https://www.filmarchive.gov.hk/tc/web/hkfa/2026/andrew-lau-wai-keung/pe-event-2026-andrew-lau-wai-keung-fs-film03.html)**（1987） | 林嶺東把難題放在兩個人之間。臥底高秋與劫匪阿虎有了交情，警察的職責和朋友的信任開始互相衝突。 |
 | **[《無間道》](https://www.mplus.org.hk/tc/cinema/anatomy-of-a-classic-infernal-affairs/infernal-affairs/)**（2002） | 劉偉強、麥兆輝把臥底安排在雙方陣營。兩邊都有人送出消息，也都在找出消息從哪裡走漏。天台上的兩次會面，正是這個名字的直接靈感。 |
 
+## 手機畫面
+
+| 我的檔案 | 複製、轉移與壓縮 | 連接與權限指引 |
+| :---: | :---: | :---: |
+| [![個人空間的三個範例檔案](docs/home.png)](docs/home.png) | [![檔案操作選單](docs/actions.png)](docs/actions.png) | [![兩個空間的連接步驟](docs/guide.png)](docs/guide.png) |
+
 ## 第一次傳檔
 
 1. 在個人和工作空間各安裝一次天台。使用 [Shelter](https://f-droid.org/packages/net.typeblog.shelter/) 時，可從個人分頁把天台複製到工作分頁，並解除凍結。

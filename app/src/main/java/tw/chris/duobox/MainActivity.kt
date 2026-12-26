@@ -35,6 +35,7 @@ class MainActivity : ComponentActivity() {
         pickMode = 0
         if (result.isNotEmpty()) {
             if (result.size > 500 || mode!=0 && result.size > 150) box.notice = "選取過多，跨空間最多 150 個檔案"
+            else if(mode==3) box.addShared(Incoming(result.distinct()))
             else if(mode==2) box.prepareMove(result.distinct())
             else box.import(Incoming(result.distinct()),mode==1)
         }
@@ -44,6 +45,25 @@ class MainActivity : ComponentActivity() {
         if(direct && !connected("pick")) return
         pickMode = if(move) 2 else if(direct) 1 else 0
         attempt("無法開啟系統選檔器") { picker.launch(arrayOf("*/*")) }
+    }
+    fun pickHub() {
+        if(!connected("hub")) return
+        pickMode=3
+        attempt("無法開啟系統選檔器") { picker.launch(arrayOf("*/*")) }
+    }
+    fun showHub() {
+        box.clearSelection()
+        box.page=null
+        box.spaces=spaces()
+        box.folder=true
+    }
+    fun openShared(item:SharedItem) {
+        val uri=android.net.Uri.Builder().scheme("content").authority("$packageName.hub")
+            .appendPath(if(item.remote) "peer" else "here").appendPath(item.id)
+            .appendPath(item.size.toString()).appendPath(item.name).build()
+        val view=Intent(Intent.ACTION_VIEW).setDataAndType(uri,File(item.name).mime())
+            .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+        attempt("無法開啟此檔案") { startActivity(Intent.createChooser(view,"開啟檔案")) }
     }
     fun attempt(failure: String, action: () -> Unit) {
         try { action() }
@@ -76,6 +96,8 @@ class MainActivity : ComponentActivity() {
             "send" -> if(box.picked.isNotEmpty()) send(true)
             "move" -> if(box.picked.isNotEmpty()) moveFiles()
             "pick" -> box.page=DialogPage.PICK
+            "hub" -> box.page=DialogPage.HUB_ON
+            "put" -> box.page=DialogPage.HUB_PUT
         }
     }
     fun hasShelter() = packageManager.getLaunchIntentForPackage("net.typeblog.shelter") != null
@@ -175,8 +197,10 @@ private fun DuoScreen(activity: MainActivity, box: Box) {
         view.keepScreenOn=box.busy!=null
         onDispose { view.keepScreenOn=false }
     }
-    BackHandler(box.selecting || box.searching || box.filter!=Kind.ALL || box.location!=box.root) {
+    BackHandler(box.folder || box.selecting || box.searching || box.filter!=Kind.ALL || box.location!=box.root) {
         when {
+            box.sharedSelection.isNotEmpty() -> box.clearSelection()
+            box.folder -> { box.folder=false;box.refresh() }
             box.selecting -> box.clearSelection()
             box.searching || box.filter!=Kind.ALL -> box.resetFilter()
             else -> box.location.parentFile?.let(box::navigate)
@@ -187,7 +211,7 @@ private fun DuoScreen(activity: MainActivity, box: Box) {
             BoxWithConstraints(Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.safeDrawing),contentAlignment=Alignment.TopCenter) {
                 val wide=maxWidth>=680.dp
                 val compact=maxHeight<460.dp
-                Row(Modifier.widthIn(max=1100.dp).fillMaxSize().padding(horizontal=if(wide) 22.dp else 16.dp),
+                if(box.folder) FolderScreen(activity,box) else Row(Modifier.widthIn(max=1100.dp).fillMaxSize().padding(horizontal=if(wide) 22.dp else 16.dp),
                     horizontalArrangement=Arrangement.spacedBy(22.dp)) {
                     if (wide) {
                         Column(Modifier.width(265.dp).verticalScroll(rememberScrollState())) {
@@ -204,7 +228,7 @@ private fun DuoScreen(activity: MainActivity, box: Box) {
                             Brand(box)
                             LinkCard(activity,box)
                         }
-                        Header(box,compact && !wide)
+                        Header(activity,box,compact && !wide)
                         if (!compact || wide) FileFilters(box)
                         FileList(activity,box,Modifier.weight(1f).padding(bottom=if(wide || box.searching) 12.dp else 0.dp))
                         if (!wide && !box.searching) {

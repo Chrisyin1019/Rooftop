@@ -11,7 +11,7 @@ import kotlinx.coroutines.*
 import java.io.*
 
 enum class Order(val label: String) { NEW("最新優先"), NAME("依檔名"), SIZE("大檔優先") }
-enum class DialogPage { CONNECT, DELETE, NEW, RENAME, ZIP, MEDIA, COPY, MOVE, INFO, PICK, TRANSFER, PERMISSION }
+enum class DialogPage { CONNECT, DELETE, NEW, RENAME, ZIP, MEDIA, COPY, MOVE, INFO, PICK, TRANSFER, PERMISSION, HUB_ON, HUB_OFF, HUB_PUT, EXPORT, RECLAIM }
 
 class Box(app: Application) : AndroidViewModel(app) {
     val root = File(app.filesDir,"box").apply { mkdirs() }
@@ -40,6 +40,11 @@ class Box(app: Application) : AndroidViewModel(app) {
     var problem by mutableStateOf("")
     var retryAction by mutableStateOf<String?>(null)
     var pendingDelivery by mutableStateOf<Delivery?>(null)
+    var folder by mutableStateOf(false)
+    var hub by mutableStateOf(HubState(active=app.sharing()))
+    var sharedSelection by mutableStateOf(setOf<String>())
+    val sharedPicked get()=hub.items.filter { it.key in sharedSelection }
+    private var exportProgress:Int?=null
     private var reader: Job? = null
     private var task: Job? = null
     private val cleanup = viewModelScope.launch(Dispatchers.IO) { temp.deleteRecursively() }
@@ -69,6 +74,7 @@ class Box(app: Application) : AndroidViewModel(app) {
     }
 
     fun clearSelection() {
+        sharedSelection=emptySet()
         selected = emptySet()
         selecting = false
         sheet = false
@@ -152,6 +158,7 @@ class Box(app: Application) : AndroidViewModel(app) {
         }
     }
     fun accept(request: Incoming) {
+        folder=false
         if(request.move==null) { import(request); return }
         incoming=null
         val dest=location
@@ -188,14 +195,14 @@ class Box(app: Application) : AndroidViewModel(app) {
                 clearSelection()
                 resetFilter()
             } catch (e: CancellationException) {
-                notice = "已取消，原檔保留"
+                notice = exportProgress?.let { "匯出已停止，已完成 $it 個，請檢查下載資料夾" } ?: "已取消，原檔保留"
             } catch (_: SecurityException) {
                 permission("未取得檔案授權，或來源已取消授權。請解鎖所在空間並重新選檔。")
             } catch (e: IllegalArgumentException) { notice=e.message ?: "無效的操作" }
             catch (e: IllegalStateException) { notice=e.message ?: "操作失敗" }
             catch (_: FileNotFoundException) { permission("來源已移動、分享已失效或檔案無法讀取。請從原始位置重新選取。") }
             catch (_: Exception) { notice="處理失敗，請檢查檔案格式、權限及可用空間" }
-            finally { busy=null; refresh() }
+            finally { exportProgress=null; busy=null; refresh() }
         }
     }
 
@@ -281,9 +288,56 @@ class Box(app: Application) : AndroidViewModel(app) {
             }
         }
     }
+    fun setHub(on:Boolean,put:Boolean=false) {
+        val files=if(put) picked.map { it.file } else emptyList()
+        runJob(if(on) "啟用天台資料夾" else "停用天台資料夾",false) {
+            if(on) {
+                ctx.withHub { api ->
+                    api.configure(true)
+                    ctx.configureHub(true)
+                }
+                if(put) files.forEach { ctx.hubDisk.put(it) }
+                folder=true
+            } else {
+                ctx.configureHub(false)
+                if(ctx.spaces().ready) runCatching { ctx.withHub { it.configure(false) } }
+            }
+            hub=HubState(active=on,items=ctx.hubDisk.list())
+            if(on) "已啟用，只有放入此資料夾的檔案會互通" else "已停用，檔案仍留在各自的來源空間"
+        }
+    }
+    fun addShared(data:Incoming) {
+        require(data.move==null)
+        incoming=null
+        runJob("加入天台資料夾") {
+            val staged=receive(data)
+            currentCoroutineContext().ensureActive()
+            check(ctx.sharing() && ctx.withHub { it.enabled() }) { "連接已中斷，未加入檔案" }
+            staged.forEach { ctx.hubDisk.put(it) }
+            folder=true
+            "已加入 ${staged.size} 個檔案，兩邊都能看到"
+        }
+    }
+    fun reclaim() {
+        val selected=sharedPicked
+        runJob("移回我的檔案",false) {
+            for(item in selected) check(!item.remote && ctx.hubDisk.take(item.id,root)) { "項目已移出，請重新整理" }
+            "已收回 ${selected.size} 個檔案至「我的檔案」"
+        }
+    }
     fun download() {
-        val files=picked.map{it.file}
-        runJob("匯出到下載") { export(files) }
+        val files=if(folder) emptyList() else picked.map{it.file}
+        val items=if(folder) sharedPicked else emptyList()
+        exportProgress=0
+        runJob("匯出到下載") {
+            try { exportAll(files,items) { exportProgress=it } }
+            catch (e:CancellationException) { throw e }
+            catch (e:Exception) {
+                val why=if(e is IllegalStateException) e.message else "請確認來源空間和下載權限。"
+                result=MoveResult("匯出已停止","已完成 $exportProgress / ${files.size+items.size} 個。$why")
+                "匯出已停止"
+            }
+        }
     }
     fun remove() {
         val files=picked.map{it.file}

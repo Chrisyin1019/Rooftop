@@ -86,10 +86,18 @@ fun LinkCard(a: MainActivity,b: Box) {
             }
         }
     }
+    Surface(onClick=a::showHub,modifier=Modifier.fillMaxWidth().padding(top=8.dp),
+        shape=RoundedCornerShape(16.dp),color=colors.primaryContainer) {
+        Row(Modifier.padding(horizontal=16.dp,vertical=12.dp),verticalAlignment=Alignment.CenterVertically) {
+            Icon(icons.FolderShared,null,tint=colors.primary)
+            Text("天台資料夾",Modifier.weight(1f).padding(horizontal=10.dp),fontSize=16.sp,fontWeight=FontWeight.Bold)
+            Icon(icons.SwapHoriz,"雙向互通",tint=colors.primary)
+        }
+    }
 }
 
 @Composable
-fun Header(b: Box, compact: Boolean) {
+fun Header(a:MainActivity,b: Box, compact: Boolean) {
     var sorting by remember { mutableStateOf(false) }
     val focusManager=LocalFocusManager.current
     Row(Modifier.fillMaxWidth().heightIn(min=if(compact) 48.dp else 62.dp), verticalAlignment=Alignment.CenterVertically) {
@@ -112,7 +120,7 @@ fun Header(b: Box, compact: Boolean) {
             }
             else -> {
                 if (b.location!=b.root) Tool(Icons.AutoMirrored.Rounded.ArrowBack,"上一層"){b.navigate(b.location.parentFile!!)}
-                if (compact) Tool(if(b.spaces.work) icons.Work else icons.Person,b.spaces.here+"連接"){b.retryAction=null;b.page=DialogPage.CONNECT}
+                if (compact) Tool(icons.FolderShared,"天台資料夾"){a.showHub()}
                 Text(b.shortPath,Modifier.weight(1f),fontSize=19.sp,fontWeight=FontWeight.Bold,maxLines=1,overflow=TextOverflow.Ellipsis)
                 Tool(icons.Search,"搜尋"){b.searching=true}
                 Box {

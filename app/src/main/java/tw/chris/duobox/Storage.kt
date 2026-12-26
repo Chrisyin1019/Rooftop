@@ -1,11 +1,8 @@
 // SPDX-License-Identifier: GPL-3.0-only
 package tw.chris.duobox
 
-import android.content.ContentValues
 import android.content.Context
 import android.net.Uri
-import android.os.Environment
-import android.provider.MediaStore
 import android.provider.OpenableColumns
 import android.webkit.MimeTypeMap
 import java.io.*
@@ -142,48 +139,21 @@ class Transfer(val ctx: Context, val stage: File, val report: Report) {
 
     suspend fun receive(data: Incoming, folder: File = stage): List<File> {
         val ordered=mutableListOf<File>()
-        data.text?.let { File(folder, "分享文字.txt").let { f -> f.writeText(it); ordered.add(f) } }
+        data.text?.let { File(folder, "分享文字.txt").let { f -> f.outputStream().use { out -> out.write(it.toByteArray());out.fd.sync() }; ordered.add(f) } }
         data.items.forEachIndexed { i, uri ->
             currentCoroutineContext().ensureActive()
-            require(uri.scheme == "content" && uri.authority != "${ctx.packageName}.files") { "請從其他空間或系統選檔器匯入" }
+            require(uri.scheme == "content" && uri.authority != "${ctx.packageName}.files" && uri.authority != "${ctx.packageName}.hub") { "請從其他空間或系統選檔器匯入" }
             val (name,size) = metadata(uri)
             val file = unique(folder,name)
             if (size > available()) error("可用空間不足")
             val stream = cr.openInputStream(uri) ?: error("未取得讀取權限，請重新分享")
             stream.use { input -> file.outputStream().use {
                 copy(input,it,size,"接收 ${i+1} / ${data.items.size}",file.name)
-                if (data.move!=null) it.fd.sync()
+                it.fd.sync()
             } }
             ordered.add(file)
         }
         return ordered
-    }
-
-    suspend fun export(items: List<File>): String {
-        var finished = 0
-        for (file in items) {
-            currentCoroutineContext().ensureActive()
-            val values = ContentValues().apply {
-                put(MediaStore.MediaColumns.DISPLAY_NAME,file.name)
-                put(MediaStore.MediaColumns.MIME_TYPE,file.mime())
-                put(MediaStore.MediaColumns.RELATIVE_PATH, Environment.DIRECTORY_DOWNLOADS + "/天台")
-                put(MediaStore.MediaColumns.IS_PENDING,1)
-            }
-            val uri = cr.insert(MediaStore.Downloads.EXTERNAL_CONTENT_URI, values) ?: error("無法建立下載檔案")
-            try {
-                val stream = cr.openOutputStream(uri) ?: error("無法寫入下載資料夾")
-                stream.use { out -> file.inputStream().use { copy(it,out,file.length(),"匯出 ${finished+1} / ${items.size}",file.name) } }
-                currentCoroutineContext().ensureActive()
-                values.clear()
-                values.put(MediaStore.MediaColumns.IS_PENDING,0)
-                check(cr.update(uri,values,null,null) == 1) { "匯出失敗" }
-                finished++
-            } catch (e: Exception) {
-                runCatching { cr.delete(uri,null,null) }
-                throw e
-            }
-        }
-        return "已匯出 $finished 個檔案至「下載 / 天台」"
     }
 
     // Staging and box share a filesystem. Never replace an existing name.

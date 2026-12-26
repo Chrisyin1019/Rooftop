@@ -105,7 +105,11 @@ private fun Actions(a: MainActivity,b: Box, close: () -> Unit) {
                 Action(icons.ContentCopy,"複製到${b.spaces.there}") { a.send(true) }
                 Action(icons.SwapHoriz,"轉移到${b.spaces.there}") { a.moveFiles() }
                 Action(icons.Share,"系統分享") { a.send(false) }
-                Action(icons.Download,"匯出到下載") { b.download() }
+                Action(icons.FolderShared,"移入天台資料夾") {
+                    b.sheet=false
+                    if(a.connected("put")) b.page=DialogPage.HUB_PUT
+                }
+                Action(icons.Download,"匯出到下載") { page(DialogPage.EXPORT) }
             }
             HorizontalDivider(color=colors.surfaceVariant)
             if(single?.kind==Kind.ZIP) Action(icons.Unarchive,"解壓縮到新資料夾"){b.extract()}
@@ -146,6 +150,16 @@ fun Dialogs(a: MainActivity,b: Box) {
             val names=request.items.joinToString("\n") { safeName(it.lastPathSegment.orEmpty()) }
             "$location\n\n全部驗證通過後，${space.there}會刪除這批原檔。\n\n$names"
         } else "$location\n\n分享只會建立副本，來源檔案會保留。"
+        if(!moving && space.ready && a.sharing(space)) {
+            AlertDialog(onDismissRequest=b::reject,title={ Text("接收 ${request.label}？") },
+                text={ Text("接收至「${b.shortPath}」只限${space.here}使用。放入天台資料夾則允許兩邊讀取和移走。外部原檔會保留。") },
+                dismissButton={ TextButton(b::reject){Text("取消")} },
+                confirmButton={
+                    TextButton({ b.addShared(request) }) { Text("放入天台資料夾") }
+                    Button({ b.accept(request) }) { Text("接收") }
+                })
+            return
+        }
         Ask(if(moving) "接收並轉移 ${request.label}？" else "接收 ${request.label}？",text,
             if(moving) "確認接收" else "接收",b::reject, danger=moving) { b.accept(request) }
         return
@@ -161,12 +175,27 @@ fun Dialogs(a: MainActivity,b: Box) {
     }
     if(b.sheet && b.picked.isNotEmpty()) { Actions(a,b,close); return }
     when(val page=b.page) {
+        DialogPage.HUB_ON,DialogPage.HUB_PUT -> {
+            val put=page==DialogPage.HUB_PUT
+            val intro=if(put) "將選取的 ${b.picked.size} 個檔案移入，原位置不留副本。\n\n" else ""
+            Ask(if(put) "移入天台資料夾？" else "啟用天台資料夾？",
+                intro+"啟用後，個人與工作空間都能直接開啟、匯出這個資料夾的檔案，包含先前放入的項目。其他檔案仍是私有的。\n\n匯出到下載後，兩邊清單都會移除該項目。",
+                if(put) "移入並互通" else "啟用互通",close) { b.setHub(true,put) }
+        }
+        DialogPage.HUB_OFF -> Ask("停用互通？","兩邊將無法查看彼此放入的檔案。你仍可在來源空間收回自己的檔案。","停用",close) { b.setHub(false) }
+        DialogPage.RECLAIM -> Ask("移回我的檔案？","這 ${b.sharedPicked.size} 個項目會回到本機的「我的檔案」，另一邊將無法再存取。","收回",close) { b.reclaim() }
+        DialogPage.EXPORT -> {
+            val names=if(b.folder) b.sharedPicked.map { it.name } else b.picked.map { it.name }
+            val message=if(b.folder) "兩邊的天台資料夾都會移除此項目。" else "會移除天台內的原檔，先前匯入的外部檔案不受影響。"
+            Ask("移至下載 ${names.size} 個檔案？","存到${space.here}的「下載／天台」。每個檔案核對成功後，$message\n\n同名同內容只留一份，內容不同會另存新檔。取消不會回復已完成的項目。\n\n"+names.joinToString("\n"),
+                "匯出到下載",close) { b.download() }
+        }
         DialogPage.CONNECT -> ConnectionGuide(a,b,close)
         DialogPage.PICK -> PickMode(a,b,close)
         DialogPage.TRANSFER -> ConfirmTransfer(a,b,close)
         DialogPage.PERMISSION -> PermissionGuide(a,b,close)
-        DialogPage.INFO -> Ask("天台  1.2.0",
-            "名字取自港片的天台。黑白兩道在高處碰頭，兩個空間在這裡交接檔案。\n\n在相簿、檔案或其他 App 選「分享」→「天台」。系統分享會保留來源。長按可多選，點檔案選單可匯出或整理。\n\n如要刪除外部原檔，請在來源端天台首頁選「複製或轉移」→「選檔轉移」。從清單轉移只會刪除天台內的檔案。\n\n「打包 ZIP」保留原畫質。縮小照片與影片請選「壓縮照片與影片」。\n\n這裡的副本只存在目前空間。解除安裝、清除資料或刪除工作設定檔都會清除相應副本，重要檔案請先匯出到下載。",
+        DialogPage.INFO -> Ask("天台  1.3.0",
+            "名字取自港片的天台。黑白兩道在高處碰頭，兩個空間在這裡交接檔案。\n\n在相簿、檔案或其他 App 選「分享」→「天台」。系統分享會保留來源。長按可多選，點檔案選單可匯出或整理。\n\n如要刪除外部原檔，請在來源端天台首頁選「複製或轉移」→「選檔轉移」。從清單轉移只會刪除天台內的檔案。\n\n「打包 ZIP」保留原畫質。縮小照片與影片請選「壓縮照片與影片」。\n\n「我的檔案」只存在目前空間。「天台資料夾」啟用後，兩邊可直接讀取。匯出後天台不留副本。解除安裝、清除資料或刪除工作設定檔都會清除相應副本，重要檔案請先匯出到下載。",
             "知道了",close,"",accept=close)
         DialogPage.DELETE -> Ask("刪除 ${b.selected.size} 項？","將永久刪除天台內選取的檔案及資料夾內容，已匯出的副本會保留。","刪除",close,danger=true) { b.remove() }
         DialogPage.NEW, DialogPage.RENAME, DialogPage.ZIP -> NameDialog(b,page,close)

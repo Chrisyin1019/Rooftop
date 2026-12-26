@@ -18,9 +18,9 @@ test -s "$signing/upload.p12" && test -s "$signing/password" || { echo 'Missing 
 cargo test --manifest-path core/Cargo.toml --locked
 ./gradlew "${@:1}" :app:test :app:assembleRelease
 mkdir -p dist
-dest="dist/Rooftop-1.2.0.apk"
+dest="dist/Rooftop-1.3.0.apk"
 "$tools/apksigner" sign --ks "$signing/upload.p12" --ks-key-alias duobox --ks-pass "file:$signing/password" \
    --v4-signing-enabled false --out "$dest" app/build/outputs/apk/release/app-release-unsigned.apk
 "$tools/zipalign" -c -P 16 4 "$dest"
 "$tools/apksigner" verify --verbose --print-certs "$dest"
-(cd dist && sha256sum Rooftop-1.2.0.apk > SHA256SUMS && cat SHA256SUMS)
+(cd dist && sha256sum Rooftop-1.3.0.apk > SHA256SUMS && cat SHA256SUMS)

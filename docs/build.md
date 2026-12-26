@@ -15,6 +15,7 @@ cargo test --manifest-path core/Cargo.toml --locked
 ## 程式結構
 
 - [Android 應用程式](../app/src/main/java/tw/chris/duobox) 使用 Kotlin 和 Jetpack Compose。Sharing.kt 處理系統分享與跨設定檔啟動。Move.kt 處理交接，MoveChecks.kt 負責核對來源與刪除條件。
+- [天台資料夾](../app/src/main/java/tw/chris/duobox/Hub.kt) 使用 AIDL，只允許另一個已授權設定檔的同一套件呼叫。檔案以隨機 ID 連結，列出清單時不傳送內容。[匯出到下載](../app/src/main/java/tw/chris/duobox/Downloads.kt) 先寫入 MediaStore 的待發佈項目，核對後才發佈並移除來源。
 - [Rust 核心](../core/src) 透過 JNI 處理 ZIP 與檔案複製。[Android 單元測試](../app/src/test/java/tw/chris/duobox) 涵蓋取消、授權撤銷、同大小內容變更與部分刪除失敗。
 - 保留前身雙匣的套件識別碼 `tw.chris.duobox` 和原生庫名稱，維持既有安裝的升級路徑。自行簽署的套件無法直接覆蓋其他簽章的安裝，移除前請先匯出重要資料。
 

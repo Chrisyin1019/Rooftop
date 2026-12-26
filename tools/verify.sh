@@ -3,16 +3,17 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 tools="${ANDROID_HOME:-$HOME/Android/Sdk}/build-tools/36.0.0"
-apk="${1:-dist/Rooftop-1.2.0.apk}"
+apk="${1:-dist/Rooftop-1.3.0.apk}"
 (cd dist && sha256sum -c SHA256SUMS)
-cmp "$apk" dist/Rooftop-1.2.0.apk
+cmp "$apk" dist/Rooftop-1.3.0.apk
 "$tools/apksigner" verify --print-certs "$apk"
 "$tools/zipalign" -c -P 16 4 "$apk"
 "$tools/aapt" dump badging "$apk" | grep -E '^(package|sdkVersion|targetSdkVersion|native-code|launchable-activity):'
 permissions=$("$tools/aapt" dump permissions "$apk")
 printf '%s\n' "$permissions"
 test "$(printf '%s\n' "$permissions" | grep '^uses-permission:' | sort)" = "uses-permission: name='android.permission.INTERACT_ACROSS_PROFILES'
-uses-permission: name='tw.chris.duobox.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION'"
+uses-permission: name='tw.chris.duobox.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION'
+uses-permission: name='tw.chris.duobox.HUB'"
 "$tools/aapt" dump xmltree "$apk" AndroidManifest.xml | grep -F 'android.intent.action.SEND'
 python3 - "$apk" <<'PY'
 import sys,struct,zipfile,os

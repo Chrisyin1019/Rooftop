@@ -3,12 +3,18 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 tools="${ANDROID_HOME:-$HOME/Android/Sdk}/build-tools/36.0.0"
-apk="${1:-dist/Rooftop-1.3.0.apk}"
+read -r digest filename < dist/SHA256SUMS
+[[ "$digest" =~ ^[0-9a-f]{64}$ && "$filename" =~ ^天台-[0-9]+\.[0-9]+\.[0-9]+\.apk$ ]]
+apk="${1:-dist/$filename}"
 (cd dist && sha256sum -c SHA256SUMS)
-cmp "$apk" dist/Rooftop-1.3.0.apk
+cmp "$apk" "dist/$filename"
 "$tools/apksigner" verify --print-certs "$apk"
 "$tools/zipalign" -c -P 16 4 "$apk"
-"$tools/aapt" dump badging "$apk" | grep -E '^(package|sdkVersion|targetSdkVersion|native-code|launchable-activity):'
+badging=$("$tools/aapt" dump badging "$apk")
+printf '%s\n' "$badging" | grep -E '^(package|sdkVersion|targetSdkVersion|native-code|application-label|launchable-activity):'
+grep -Fxq "application-label:'天台'" <<< "$badging"
+grep -Eq "^launchable-activity: name='tw\.chris\.duobox\.MainActivity' +label='天台'" <<< "$badging"
+if grep -E "^application-label-" <<< "$badging" | grep -v ":'天台'$"; then exit 1; fi
 permissions=$("$tools/aapt" dump permissions "$apk")
 printf '%s\n' "$permissions"
 test "$(printf '%s\n' "$permissions" | grep '^uses-permission:' | sort)" = "uses-permission: name='android.permission.INTERACT_ACROSS_PROFILES'

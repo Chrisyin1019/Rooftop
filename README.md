@@ -1,10 +1,10 @@
-![天台 Rooftop，兩個人在維港暮色中交接一只公文袋](docs/rooftop.svg)
+![天台，兩個人在維港暮色中交接一只公文袋](docs/rooftop.svg)
 
-# 天台 Rooftop
+# 天台
 
 把個人相簿裡的照片交給工作空間，或把工作文件帶回個人空間。啟用 **天台資料夾**，兩邊就能開啟同一份檔案。按「匯出到下載」，檔案會移到操作端的下載資料夾，兩邊的天台都不留副本。
 
-**[下載 Android 正式版](https://github.com/Chrisyin1019/Rooftop/releases/latest)**　·　[使用與權限](docs/guide.md)　·　[從原始碼建置](docs/build.md)
+**[下載天台 Android 正式版](https://github.com/Chrisyin1019/Rooftop/releases/latest)**　·　[使用與權限](docs/guide.md)　·　[從原始碼建置](docs/build.md)
 
 適用於 Android 11 以上的 ARM64 和 x86-64 裝置。支援 Android 16 全螢幕、橫向雙欄與自適應圖示。天台不要求網路或所有檔案存取權限。
 

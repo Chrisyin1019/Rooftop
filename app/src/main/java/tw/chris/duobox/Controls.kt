@@ -12,6 +12,7 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.*
 import androidx.compose.ui.graphics.vector.ImageVector
@@ -39,7 +40,7 @@ fun Tool(icon: ImageVector, label: String, onClick: () -> Unit) {
 @Composable
 fun Brand(b: Box) {
     Row(Modifier.fillMaxWidth().heightIn(min=68.dp),verticalAlignment=Alignment.CenterVertically) {
-        Text("天台",fontWeight=FontWeight.Bold,fontSize=26.sp,letterSpacing=1.sp)
+        Text(stringResource(R.string.app_name),fontWeight=FontWeight.Bold,fontSize=26.sp,letterSpacing=1.sp)
         Spacer(Modifier.width(10.dp))
         Row(Modifier.clip(CircleShape).background(colors.primaryContainer).padding(horizontal=11.dp,vertical=6.dp),
             verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.spacedBy(5.dp)) {

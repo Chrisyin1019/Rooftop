@@ -10,7 +10,7 @@ cargo test --manifest-path core/Cargo.toml --locked
 
 正式簽章保存在專案外。新安裝者可用 `./tools/release.sh init` 建立獨立金鑰，再用 `./tools/release.sh :app:lintRelease` 產生正式版及 SHA-256。既有版本升級要使用原金鑰。請妥善保管簽章資料，切勿放到公開伺服器。
 
-執行 `./tools/verify.sh` 可檢查正式版 APK 的簽章、權限、分享宣告及兩種 ABI 的 ELF 對齊。輸出存於忽略追蹤的 `dist/`。可用 `ROOFTOP_KEYS` 指向專案外的簽章目錄。請勿提交任何金鑰或密碼。
+正式版檔名為 `天台-版本號.apk`，輸出存於忽略追蹤的 `dist/`。執行 `./tools/verify.sh` 可檢查應用程式與桌面名稱、簽章、權限、分享宣告及兩種 ABI 的 ELF 對齊。可用 `ROOFTOP_KEYS` 指向專案外的簽章目錄。請勿提交任何金鑰或密碼。
 
 ## 程式結構
 

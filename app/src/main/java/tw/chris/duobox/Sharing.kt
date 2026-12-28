@@ -79,7 +79,7 @@ fun Activity.sendItems(files: List<File>, direct: Boolean, move: MoveEnvelope? =
             action = Intent.ACTION_SEND_MULTIPLE
             putParcelableArrayListExtra(Intent.EXTRA_STREAM, uris)
         }
-        clipData = ClipData("天台", types.toTypedArray(), ClipData.Item(uris.first())).also {
+        clipData = ClipData(getString(R.string.app_name), types.toTypedArray(), ClipData.Item(uris.first())).also {
             for (i in 1 until uris.size) it.addItem(ClipData.Item(uris[i]))
         }
         addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)

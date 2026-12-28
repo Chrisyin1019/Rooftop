@@ -12,6 +12,7 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.*
 import androidx.compose.ui.graphics.vector.ImageVector
@@ -194,7 +195,7 @@ fun Dialogs(a: MainActivity,b: Box) {
         DialogPage.PICK -> PickMode(a,b,close)
         DialogPage.TRANSFER -> ConfirmTransfer(a,b,close)
         DialogPage.PERMISSION -> PermissionGuide(a,b,close)
-        DialogPage.INFO -> Ask("天台  1.3.0",
+        DialogPage.INFO -> Ask("${stringResource(R.string.app_name)}  ${BuildConfig.VERSION_NAME}",
             "名字取自港片的天台。黑白兩道在高處碰頭，兩個空間在這裡交接檔案。\n\n在相簿、檔案或其他 App 選「分享」→「天台」。系統分享會保留來源。長按可多選，點檔案選單可匯出或整理。\n\n如要刪除外部原檔，請在來源端天台首頁選「複製或轉移」→「選檔轉移」。從清單轉移只會刪除天台內的檔案。\n\n「打包 ZIP」保留原畫質。縮小照片與影片請選「壓縮照片與影片」。\n\n「我的檔案」只存在目前空間。「天台資料夾」啟用後，兩邊可直接讀取。匯出後天台不留副本。解除安裝、清除資料或刪除工作設定檔都會清除相應副本，重要檔案請先匯出到下載。",
             "知道了",close,"",accept=close)
         DialogPage.DELETE -> Ask("刪除 ${b.selected.size} 項？","將永久刪除天台內選取的檔案及資料夾內容，已匯出的副本會保留。","刪除",close,danger=true) { b.remove() }

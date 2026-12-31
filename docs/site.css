@@ -68,6 +68,10 @@ li::marker { font-weight: bold; color: var(--teal) }
 figure { max-width: 280px; justify-self: center; align-self: center }
 figure img { border-radius: 1.4rem; border: 1px solid #cddbe7; box-shadow: 0 12px 35px #0e29471f }
 figcaption { font-size: .86rem; margin: 1rem auto 0; color: var(--muted); text-align: center }
+.tabs { color: var(--teal) }
+.tabs div { display: flex; gap: 5%; padding: .3rem 0 1rem }
+.tabs a { max-width: 45%; text-align: center; font-size: .9rem }
+.tabs img { width: 222px; border-radius: .6rem; margin-bottom: .5rem }
 .faq { padding: 2.5rem 0 3rem; border-top: 1px solid var(--line) }
 .faq h2 { margin-bottom: 1rem }
 details { border-bottom: 1px solid var(--line) }

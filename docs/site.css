@@ -1,0 +1,101 @@
+/* SPDX-License-Identifier: GPL-3.0-only */
+:root {
+  --night: #091e34;
+  --paper: #f7f9fc;
+  --amber: #ffbd66;
+  --teal: #09645e;
+  --muted: #40556d;
+  --line: #d4dfe8;
+  font: 106.25%/1.75 system-ui, "PingFang TC", "Noto Sans CJK TC", sans-serif;
+  color: var(--night);
+  background: var(--paper);
+}
+* { box-sizing: border-box }
+body, h1, h2, h3, p, figure, ol { margin: 0 }
+a { color: var(--teal); text-underline-offset: .22em }
+a:focus-visible, summary:focus-visible { outline: 3px solid #2198db; outline-offset: 4px }
+a:hover, summary:hover { text-decoration: underline }
+img { max-width: 100%; height: auto; display: block }
+.wrap { width: min(1096px, 90%); margin-inline: auto }
+header, .hero { background: var(--night); color: white }
+header a, footer a { color: inherit; text-decoration: none }
+header .wrap, nav, .brand, footer .wrap, .download {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+header .wrap { min-height: 4.2rem }
+.brand { gap: .6rem; font-weight: 760; font-size: 1.18rem; white-space: nowrap }
+nav, footer { font-size: .88rem }
+nav a { padding: .5rem 0; color: #d0e1ef }
+nav [aria-current] { color: var(--amber); text-decoration: underline; text-decoration-thickness: 2px }
+nav a:last-child { padding-left: 1rem; border-left: 1px solid #415a71 }
+.hero > img { margin: 0 auto; width: min(100%, 1200px) }
+.intro {
+  display: grid;
+  grid-template-columns: 1fr minmax(225px, auto);
+  gap: 4%;
+  align-items: center;
+  padding-block: 1.6rem 2.6rem;
+}
+h1, h2, h3 { line-height: 1.34; text-wrap: balance }
+h1 { font-size: clamp(1.72rem, 3.1vw, 2.35rem); letter-spacing: -.02em }
+h2 { font-size: clamp(1.45rem, 2.6vw, 1.9rem) }
+h3 { font-size: 1.12rem; margin: 1.3rem 0 .35rem }
+.intro p { max-width: 74ch; text-wrap: balance; margin-top: .7rem; color: #d0e1ef }
+.intro strong { color: #fff4df }
+.cta { text-align: center }
+.download {
+  justify-content: center;
+  gap: .6rem;
+  background: var(--amber);
+  color: var(--night);
+  padding: .74rem 1.4rem;
+  font-weight: 750;
+  text-decoration: none;
+  border-radius: .55rem;
+}
+.download:hover { background: #ffd499 }
+.cta small, .cta > a + a { display: block; color: #d0e1ef; font-size: .82rem; margin-top: .45rem }
+.guide { display: grid; grid-template-columns: minmax(0, 1fr) 30%; gap: 8%; padding-block: 3.5rem }
+.guide section h2 + p { margin-top: .9rem }
+.guide section + section { margin-top: 2.5rem }
+.guide p, details p { color: var(--muted) }
+ol { padding-left: 1.5rem; margin: 1.2rem 0 }
+li { padding-left: .28rem; margin-bottom: .6rem }
+li::marker { font-weight: bold; color: var(--teal) }
+figure { max-width: 280px; justify-self: center; align-self: center }
+figure img { border-radius: 1.4rem; border: 1px solid #cddbe7; box-shadow: 0 12px 35px #0e29471f }
+figcaption { font-size: .86rem; margin: 1rem auto 0; color: var(--muted); text-align: center }
+.faq { padding: 2.5rem 0 3rem; border-top: 1px solid var(--line) }
+.faq h2 { margin-bottom: 1rem }
+details { border-bottom: 1px solid var(--line) }
+summary { padding: .93rem 0; cursor: pointer; font-weight: 650 }
+summary::marker { color: var(--teal) }
+details p { margin: 0 0 1rem; max-width: 76ch }
+footer { background: var(--night); color: #d0e1ef }
+footer .wrap { padding-block: 1.4rem; flex-wrap: wrap; gap: .45rem 1.5rem }
+@media (max-width: 780px) {
+  .intro, .guide { grid-template-columns: 1fr; gap: 1.5rem }
+  .intro { padding-block: 1.4rem 2rem }
+  .guide { padding-block: 2rem; gap: 2rem }
+  .download { width: min(380px, 100%); margin: auto }
+  figure { max-width: min(74vw, 258px) }
+  header .wrap { min-height: 3.6rem; gap: .5rem }
+  nav { gap: .8rem; font-size: .82rem }
+  .brand { font-size: 1.05rem; gap: .45rem }
+  .brand img { width: 29px }
+}
+@media (max-width: 520px) {
+  :root { font-size: 100% }
+  .hero > img { width: 100%; height: 40vw; object-fit: cover; object-position: 10% center }
+  nav { gap: .6rem }
+  nav a:last-child { display: none }
+  h1 { font-size: 1.6rem }
+}
+@media (max-width: 348px) {
+  header .wrap { flex-wrap: wrap; padding-block: .5rem }
+  nav { font-size: .8rem }
+  .brand img { display: none }
+}

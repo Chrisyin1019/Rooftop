@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>天台｜Android 跨 Work Profile 分享檔案，無需 ADB 授權</title>
+  <meta name="description" content="天台可在 Android 工作設定檔與個人空間之間接收跨 Profile 分享的照片、影片、文件和文字。無需 ADB 授權或 Root。搭配 Shelter 連接兩邊，還能共用同一份檔案。">
+  <meta name="theme-color" content="#091e34">
+  <link rel="canonical" href="https://chrisyin1019.github.io/Rooftop/">
+  <link rel="alternate" hreflang="zh-Hant" href="https://chrisyin1019.github.io/Rooftop/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://chrisyin1019.github.io/Rooftop/zh-hans/">
+  <link rel="alternate" hreflang="en" href="https://chrisyin1019.github.io/Rooftop/en/">
+  <link rel="alternate" hreflang="x-default" href="https://chrisyin1019.github.io/Rooftop/">
+  <link rel="icon" type="image/svg+xml" href="icon.svg">
+  <link rel="stylesheet" href="site.css">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="天台">
+  <meta property="og:locale" content="zh_TW">
+  <meta property="og:url" content="https://chrisyin1019.github.io/Rooftop/">
+  <meta property="og:title" content="天台｜Android 跨 Work Profile 分享檔案，無需 ADB 授權">
+  <meta property="og:description" content="天台可在 Android 工作設定檔與個人空間之間接收跨 Profile 分享的照片、影片、文件和文字。無需 ADB 授權或 Root。搭配 Shelter 連接兩邊，還能共用同一份檔案。">
+  <meta property="og:image" content="https://chrisyin1019.github.io/Rooftop/preview.png">
+  <meta property="og:image:alt" content="天台，兩人在維港暮色中交接公文袋">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "MobileApplication",
+  "name": "天台",
+  "alternateName": "TianTai",
+  "url": "https://chrisyin1019.github.io/Rooftop/",
+  "description": "天台可在 Android 工作設定檔與個人空間之間接收跨 Profile 分享的照片、影片、文件和文字。無需 ADB 授權或 Root。搭配 Shelter 連接兩邊，還能共用同一份檔案。",
+  "softwareVersion": "1.3.1",
+  "operatingSystem": "Android 11+",
+  "applicationCategory": "UtilitiesApplication",
+  "inLanguage": "zh-Hant",
+  "isAccessibleForFree": true,
+  "downloadUrl": "https://github.com/Chrisyin1019/Rooftop/releases/download/v1.3.1/TianTai-1.3.1.apk",
+  "screenshot": "https://chrisyin1019.github.io/Rooftop/folder.png",
+  "image": "https://chrisyin1019.github.io/Rooftop/preview.png",
+  "license": "https://github.com/Chrisyin1019/Rooftop/blob/main/LICENSE",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+  </script>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a class="brand" href="https://chrisyin1019.github.io/Rooftop/"><img src="icon.svg" alt="" width="36" height="36">天台</a>
+    <nav aria-label="語言">
+        <a href="https://chrisyin1019.github.io/Rooftop/" lang="zh-Hant" hreflang="zh-Hant" aria-current="page">繁體中文</a>
+        <a href="https://chrisyin1019.github.io/Rooftop/zh-hans/" lang="zh-Hans" hreflang="zh-Hans">简体中文</a>
+        <a href="https://chrisyin1019.github.io/Rooftop/en/" lang="en" hreflang="en">English</a>
+        <a href="https://github.com/Chrisyin1019/Rooftop">GitHub ↗</a>
+    </nav>
+  </div>
+</header>
+<main>
+  <div class="hero">
+    <img src="rooftop.svg" alt="天台，兩人在維港暮色中交接公文袋" width="1200" height="370">
+    <div class="intro wrap">
+      <div>
+        <h1>在個人與工作空間之間傳檔</h1>
+        <p><strong>無需 ADB 授權，免 Root。</strong> 天台可接收跨 Work Profile 分享的照片、影片、文件與文字。用 Android 分享選單傳送，或搭配 Shelter 共用同一份檔案。</p>
+      </div>
+      <div class="cta">
+        <a class="download" href="https://github.com/Chrisyin1019/Rooftop/releases/download/v1.3.1/TianTai-1.3.1.apk">
+          <svg aria-hidden="true" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>
+          下載天台 APK
+        </a>
+        <a href="https://github.com/Chrisyin1019/Rooftop/releases/tag/v1.3.1">1.3.1 · 版本說明與校驗碼</a>
+        <small>Android 11+ · ARM64 / x86-64</small>
+      </div>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="guide">
+      <div>
+        <section id="share">
+          <h2>如何接收跨 Profile 分享？</h2>
+          <ol>
+          <li>在<b>接收檔案的空間</b>安裝天台。只想收檔時，傳送端可以直接用原來的 App。</li>
+          <li>例如在個人相簿選一張或多張照片，按「分享」，切到「工作」分頁。</li>
+          <li>選「天台」，確認儲存位置後按「接收」。照片會存到工作空間，個人相簿仍保留原檔。</li>
+          </ol>
+          <p>想把工作文件傳回個人空間？在工作 App 分享時改選「個人」。可用方向取決於工作設定檔的管理政策。</p>
+        </section>
+        <section id="shelter">
+          <h2>用 Shelter 共用同一份檔案</h2>
+          <p>在兩邊安裝同版本天台並解除凍結。到 <a href="https://f-droid.org/packages/net.typeblog.shelter/">Shelter</a> 的工作分頁選天台，勾選 <b>Allow Cross-Profile Interaction</b>。回到天台按「連接工作空間」→「前往連接」，在 Android 設定同意連接。</p>
+          <h3>把檔案移入天台資料夾</h3>
+          <p>按「天台資料夾」→「啟用互通」。從「我的檔案」選「移入天台資料夾」，兩邊就能打開同一份檔案。其他私人檔案留在原來的空間。</p>
+        </section>
+      </div>
+      <figure>
+        <a href="folder.png"><img src="folder.png" alt="天台資料夾列出兩邊放入的檔案，檔名下方標示來源空間。" width="720" height="1600" loading="lazy"></a>
+        <figcaption>天台資料夾列出兩邊放入的檔案，檔名下方標示來源空間。</figcaption>
+      </figure>
+    </div>
+    <section class="faq" id="faq">
+      <h2>常見問題</h2>
+      <details><summary>需要電腦、USB 偵錯或 ADB 指令嗎？</summary><p>不需要。一般接收用 Android 系統分享選單。雙向直傳與共用資料夾則需管理端允許，並在手機上同意連接。</p></details>
+      <details><summary>分享時看不到工作設定檔或天台？</summary><p>請先啟用並解鎖工作空間，確認接收端已安裝天台且未被凍結。若公司只允許單向分享，請向管理員確認可用方向。</p></details>
+      <details><summary>匯出到下載後，兩邊會留下副本嗎？</summary><p>從天台資料夾匯出後，天台會重讀下載檔並核對 SHA-256，成功後從兩邊清單移除。用其他 App 分享進來的外部原檔仍會保留。</p></details>
+      <details><summary>檔案會上傳到雲端嗎？</summary><p>天台不要求網路權限，傳檔和壓縮都在裝置上進行。可以打包 ZIP、壓縮照片與影片，或先整理檔名再分享。</p></details>
+    </section>
+  </div>
+</main>
+<footer>
+  <div class="wrap">
+    <a href="https://github.com/Chrisyin1019/Rooftop/blob/main/docs/guide.md">使用與權限</a>
+    <a href="https://github.com/Chrisyin1019/Rooftop">GitHub 原始碼</a>
+    <a href="https://github.com/Chrisyin1019/Rooftop#為什麼叫天台">名字的由來</a>
+    <a href="https://github.com/Chrisyin1019/Rooftop/blob/main/LICENSE">GPL-3.0-only</a>
+  </div>
+</footer>
+</body>
+</html>

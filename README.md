@@ -2,27 +2,25 @@
 
 # 天台
 
-把個人相簿裡的照片交給工作空間，或把工作文件帶回個人空間。啟用 **天台資料夾**，兩邊就能開啟同一份檔案。按「匯出到下載」，檔案會移到操作端的下載資料夾，兩邊的天台都不留副本。
+**Android 跨 Work Profile 分享，無需 ADB 授權、免 Root。** 天台可接收跨 Profile 分享的照片、影片、文件和文字。從個人相簿傳照片到工作設定檔，或把工作空間的 PDF 帶回個人空間，都能在同一支手機上完成。
 
-**[下載天台 Android 正式版](https://github.com/Chrisyin1019/Rooftop/releases/latest)**　·　[使用與權限](docs/guide.md)　·　[從原始碼建置](docs/build.md)
+[天台介紹與操作教學](https://chrisyin1019.github.io/Rooftop/)　·　**[下載天台 APK](https://github.com/Chrisyin1019/Rooftop/releases/download/v1.3.1/TianTai-1.3.1.apk)**　·　[最新版本與校驗碼](https://github.com/Chrisyin1019/Rooftop/releases/latest)　·　[使用與權限](docs/guide.md)　·　[建置](docs/build.md)
 
-適用於 Android 11 以上的 ARM64 和 x86-64 裝置。支援 Android 16 全螢幕、橫向雙欄與自適應圖示。天台不要求網路或所有檔案存取權限。
+Android 11 以上，支援 ARM64、x86-64、Android 16 全螢幕與橫向雙欄。天台不要求網路或所有檔案存取權限。
 
-## 為什麼叫天台？
+[English](https://chrisyin1019.github.io/Rooftop/en/) · **TianTai** (天台) supports Android work profile file sharing with Shelter. Send files between personal and work profiles in either direction. No ADB or root required. Cross-profile sharing depends on your device policy.
 
-港片裡有一種見面，得等兩個人都走到樓頂，才知道他們能不能說真話。
+[简体中文](https://chrisyin1019.github.io/Rooftop/zh-hans/) · 天台支持安卓个人空间和工作资料之间的文件传输，可接收跨配置文件分享，无需 ADB 授权或 Root。
 
-《無間道》裡，陳永仁在天台見自己的警隊上司。到了電影尾聲，站在他面前的換成了劉建明。一個是打進黑幫的警察，一個是混進警隊的黑幫臥底。**同一座天台，先是接頭的地方，後來成了黑白兩道攤牌的地方。** 兩場戲都在香港北角政府合署天台取景。[國泰外景紀錄](https://www.cathaypacific.com/cx/zh_HK/inspiration/hong-kong/infernal-affairs-filmed-hong-kong.html) · [香港電影資料館](https://www.filmarchive.gov.hk/tc/web/hkfa/pe-event-2020-7-1-3.html)
+## 如何接收跨工作設定檔分享？
 
-我們借用的是這個「碰頭」的畫面。個人和工作空間平常各有一道門。要交接時，雙方都能看到放上天台的那只公文袋。封面上那只公文袋，是我們為這個工具畫的。
-
-### 從臥底片到天台戲
-
-| 作品 | 黑白之間的故事 |
+| 想做的事 | 手機上怎麼操作 |
 | --- | --- |
-| **[《邊緣人》](https://www.filmarchive.gov.hk/tc/web/hkfa/pe-event-2018-1-1-1.html)**（1981） | 章國明讓軍裝警察阿潮走進黑社會。他得讓身邊的人相信自己的新身分，代價卻是逐漸失去原來的人際關係。 |
-| **[《龍虎風雲》](https://www.filmarchive.gov.hk/tc/web/hkfa/2026/andrew-lau-wai-keung/pe-event-2026-andrew-lau-wai-keung-fs-film03.html)**（1987） | 林嶺東把難題放在兩個人之間。臥底高秋與劫匪阿虎有了交情，警察的職責和朋友的信任開始互相衝突。 |
-| **[《無間道》](https://www.mplus.org.hk/tc/cinema/anatomy-of-a-classic-infernal-affairs/infernal-affairs/)**（2002） | 劉偉強、麥兆輝把臥底安排在雙方陣營。兩邊都有人送出消息，也都在找出消息從哪裡走漏。天台上的兩次會面，正是這個名字的直接靈感。 |
+| 從個人空間分享照片到工作空間 | 在**工作空間**安裝天台。回到個人相簿，選一張或多張照片，按「分享」→「工作」→「天台」→「接收」。原照片保留。 |
+| 把工作文件傳回個人空間 | 在**個人空間**安裝天台。在工作 App 選取文件，按「分享」→「個人」→「天台」。 |
+| 兩邊常用同一份檔案 | 兩邊都安裝天台並連接，啟用「天台資料夾」。移入的檔案只存於來源空間，兩邊都能開啟。 |
+
+一般系統分享只需在接收端安裝天台。**可用方向由工作設定檔的管理政策決定**，兩個方向可能不同。看不到「工作」或「個人」分頁時，請先[檢查分享與連接權限](docs/guide.md#跨空間分享疑難排解)。
 
 ## 手機畫面
 
@@ -30,17 +28,15 @@
 | :---: | :---: | :---: |
 | [![個人空間首頁與天台資料夾入口](docs/home.png)](docs/home.png) | [![檔案操作選單](docs/actions.png)](docs/actions.png) | [![兩個空間各放入一份檔案](docs/folder.png)](docs/folder.png) |
 
-## 第一次傳檔
+## 用 Shelter 連接個人與工作空間
 
-1. 在個人和工作空間各安裝一次天台。使用 [Shelter](https://f-droid.org/packages/net.typeblog.shelter/) 時，可從個人分頁把天台複製到工作分頁，並解除凍結。
-2. 在 Shelter 的工作分頁選取天台，勾選 **Allow Cross-Profile Interaction**。回到天台，按「連接工作空間」，在 Android 設定同意連接。[查看連接指引畫面](docs/guide.png)
-3. 從任一邊按 **天台資料夾 → 啟用互通**。在「我的檔案」選擇「移入天台資料夾」，另一邊就能開啟檔案，無須逐次接收。
+需要雙向直傳、轉移或共用資料夾時，請在手機上完成以下設定。全程無須連接電腦或開啟 USB 偵錯。
 
-**例如，工作空間要用個人空間的報表**，在工作空間點開報表即可直接閱讀。想把它帶走，再按「匯出到下載」。核對成功後，報表只留在工作空間的「下載／天台」。[了解收回、停用與同名檔處理](docs/guide.md#天台資料夾)
+1. 在 [Shelter](https://f-droid.org/packages/net.typeblog.shelter/) 將天台複製到工作空間，解除凍結，確認兩邊版本一致。
+2. 在 Shelter 的工作分頁選天台，勾選 **Allow Cross-Profile Interaction**。回到天台按「連接工作空間」→「前往連接」，在 Android 設定同意連接。[查看操作畫面](docs/guide.png)
+3. 要逐次傳檔，按「複製或轉移」。想直接打開同一份檔案，按 **天台資料夾 → 啟用互通**，再從「我的檔案」選「移入天台資料夾」。
 
-想逐批確認接收，仍可在首頁按「複製或轉移」。
-
-若只想傳一份副本，也可以從相簿或檔案管理器按「分享」，切到另一個空間並選天台。可用的分享目標取決於裝置管理政策。
+假設報表由個人空間移入天台資料夾，在工作空間輕觸就能閱讀。要把它帶走，按「匯出到下載」。核對成功後，報表會移到工作空間的「下載／天台」，兩邊的天台清單都會移除這份報表。[了解收回、停用與同名檔處理](docs/guide.md#天台資料夾)
 
 ## 哪些操作會刪除原檔？
 
@@ -59,6 +55,22 @@
 - 長按多選，按類型篩選、搜尋、重新命名、移動或匯出至「下載／天台」。
 - 想保留原始內容或傳整個資料夾，選「打包 ZIP」。Rust 核心處理封存、解壓和遞迴複製。
 - 想縮小照片或影片，選「壓縮照片與影片」。輸出為 WebP 或 MP4，只保留比原檔小的副本。
+
+## 為什麼叫天台？
+
+港片裡有一種見面，得等兩個人都走到樓頂，才知道他們能不能說真話。
+
+《無間道》裡，陳永仁在天台見自己的警隊上司。到了電影尾聲，站在他面前的換成了劉建明。一個是打進黑幫的警察，一個是混進警隊的黑幫臥底。**同一座天台，先是接頭的地方，後來成了黑白兩道攤牌的地方。** 兩場戲都在香港北角政府合署天台取景。[國泰外景紀錄](https://www.cathaypacific.com/cx/zh_HK/inspiration/hong-kong/infernal-affairs-filmed-hong-kong.html) · [香港電影資料館](https://www.filmarchive.gov.hk/tc/web/hkfa/pe-event-2020-7-1-3.html)
+
+我們借用的是這個「碰頭」的畫面。個人和工作空間平常各有一道門。要交接時，雙方都能看到放上天台的那只公文袋。封面上那只公文袋，是我們為這個工具畫的。
+
+### 從臥底片到天台戲
+
+| 作品 | 黑白之間的故事 |
+| --- | --- |
+| **[《邊緣人》](https://www.filmarchive.gov.hk/tc/web/hkfa/pe-event-2018-1-1-1.html)**（1981） | 章國明讓軍裝警察阿潮走進黑社會。他得讓身邊的人相信自己的新身分，代價卻是逐漸失去原來的人際關係。 |
+| **[《龍虎風雲》](https://www.filmarchive.gov.hk/tc/web/hkfa/2026/andrew-lau-wai-keung/pe-event-2026-andrew-lau-wai-keung-fs-film03.html)**（1987） | 林嶺東把難題放在兩個人之間。臥底高秋與劫匪阿虎有了交情，警察的職責和朋友的信任開始互相衝突。 |
+| **[《無間道》](https://www.mplus.org.hk/tc/cinema/anatomy-of-a-classic-infernal-affairs/infernal-affairs/)**（2002） | 劉偉強、麥兆輝把臥底安排在雙方陣營。兩邊都有人送出消息，也都在找出消息從哪裡走漏。天台上的兩次會面，正是這個名字的直接靈感。 |
 
 ## 授權
 

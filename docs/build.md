@@ -12,6 +12,12 @@ cargo test --manifest-path core/Cargo.toml --locked
 
 正式版檔名為 `天台-版本號.apk`，輸出存於忽略追蹤的 `dist/`。執行 `./tools/verify.sh` 可檢查應用程式與桌面名稱、簽章、權限、分享宣告及兩種 ABI 的 ELF 對齊。可用 `ROOFTOP_KEYS` 指向專案外的簽章目錄。請勿提交任何金鑰或密碼。
 
+## 發布可在應用程式內檢查的更新
+
+沿用正式簽章與套件名稱，遞增 `versionCode` 和三段數字的 `versionName`。例如 1.4.0 對應標籤 `v1.4.0`，將驗證過的 APK 以 `TianTai-1.4.0.apk` 上傳至 GitHub Release。可使用中文顯示標籤。發布為最新正式版，並確認 [GitHub 最新正式版 API](https://docs.github.com/en/rest/releases/releases#get-the-latest-release) 有提供該檔案的大小和 `sha256:` 摘要。發布說明會以純文字呈現。
+
+[版本與檔案核對](../app/src/main/java/tw/chris/duobox/GitHubRelease.kt) 和 [下載及簽章驗證](../app/src/main/java/tw/chris/duobox/UpdateClient.kt) 只使用官方公開倉庫，不需要 GitHub 憑證。自行簽署的版本無法套用官方簽章的更新。
+
 ## 程式結構
 
 - [Android 應用程式](../app/src/main/java/tw/chris/duobox) 使用 Kotlin 和 Jetpack Compose。Sharing.kt 處理系統分享與跨設定檔啟動。Move.kt 處理交接，MoveChecks.kt 負責核對來源與刪除條件。

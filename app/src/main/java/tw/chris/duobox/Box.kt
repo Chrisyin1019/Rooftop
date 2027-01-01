@@ -11,7 +11,7 @@ import kotlinx.coroutines.*
 import java.io.*
 
 enum class Order(val label: String) { NEW("最新優先"), NAME("依檔名"), SIZE("大檔優先") }
-enum class DialogPage { CONNECT, DELETE, NEW, RENAME, ZIP, MEDIA, COPY, MOVE, INFO, PICK, TRANSFER, PERMISSION, HUB_ON, HUB_OFF, HUB_PUT, EXPORT, RECLAIM }
+enum class DialogPage { CONNECT, DELETE, NEW, RENAME, ZIP, MEDIA, COPY, MOVE, INFO, PICK, TRANSFER, PERMISSION, HUB_ON, HUB_OFF, HUB_PUT, EXPORT, RECLAIM, UPDATE }
 
 class Box(app: Application) : AndroidViewModel(app) {
     val root = File(app.filesDir,"box").apply { mkdirs() }
@@ -29,7 +29,18 @@ class Box(app: Application) : AndroidViewModel(app) {
     var selected by mutableStateOf(setOf<File>())
     var selecting by mutableStateOf(false)
     var sheet by mutableStateOf(false)
-    var page by mutableStateOf<DialogPage?>(null)
+    internal val updates = Updates(app, viewModelScope)
+    private var activePage by mutableStateOf<DialogPage?>(null)
+    var page: DialogPage?
+        get() = activePage
+        set(value) {
+            if (activePage == DialogPage.UPDATE && value != activePage) updates.close()
+            activePage = value
+        }
+    fun checkUpdates() {
+        page = DialogPage.UPDATE
+        updates.check()
+    }
     var busy by mutableStateOf<Status?>(null)
     var notice by mutableStateOf<String?>(null)
     var incoming by mutableStateOf<Incoming?>(null)
@@ -47,7 +58,12 @@ class Box(app: Application) : AndroidViewModel(app) {
     private var exportProgress:Int?=null
     private var reader: Job? = null
     private var task: Job? = null
-    private val cleanup = viewModelScope.launch(Dispatchers.IO) { temp.deleteRecursively() }
+    private val cleanup = viewModelScope.launch(Dispatchers.IO) {
+        temp.deleteRecursively()
+        File(app.cacheDir, "updates").listFiles()?.forEach { file ->
+            if (file.lastModified() < System.currentTimeMillis() - 24 * 60 * 60_000L) file.delete()
+        }
+    }
 
     val results by derivedStateOf {
         val sort = when(order) {

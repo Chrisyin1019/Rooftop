@@ -39,16 +39,31 @@ fun Tool(icon: ImageVector, label: String, onClick: () -> Unit) {
 
 @Composable
 fun Brand(b: Box) {
-    Row(Modifier.fillMaxWidth().heightIn(min=68.dp),verticalAlignment=Alignment.CenterVertically) {
-        Text(stringResource(R.string.app_name),fontWeight=FontWeight.Bold,fontSize=26.sp,letterSpacing=1.sp)
-        Spacer(Modifier.width(10.dp))
-        Row(Modifier.clip(CircleShape).background(colors.primaryContainer).padding(horizontal=11.dp,vertical=6.dp),
-            verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.spacedBy(5.dp)) {
-            Icon(if(b.spaces.work) icons.Work else icons.Person,null,Modifier.size(16.dp),tint=colors.primary)
-            Text(b.spaces.here,color=colors.onPrimaryContainer,fontSize=13.sp,fontWeight=FontWeight.Medium)
+    BoxWithConstraints(Modifier.fillMaxWidth()) {
+        val scale = androidx.compose.ui.platform.LocalDensity.current.fontScale.coerceAtLeast(1f)
+        val twoLines = maxWidth < 153.dp + 110.dp * scale
+        val showLabel = maxWidth >= 137.dp + 168.dp * scale
+        Row(Modifier.fillMaxWidth().heightIn(min=68.dp), verticalAlignment=Alignment.CenterVertically) {
+            if (twoLines) {
+                Column(Modifier.weight(1f)) {
+                    Text(stringResource(R.string.app_name), fontWeight=FontWeight.Bold, fontSize=22.sp)
+                    Text(b.spaces.here, color=colors.primary, fontSize=13.sp)
+                }
+            } else {
+                Text(stringResource(R.string.app_name),fontWeight=FontWeight.Bold,fontSize=26.sp,letterSpacing=1.sp)
+                Spacer(Modifier.width(10.dp))
+                Row(Modifier.clip(CircleShape).background(colors.primaryContainer).padding(horizontal=11.dp,vertical=6.dp),
+                    verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.spacedBy(5.dp)) {
+                    Icon(if(b.spaces.work) icons.Work else icons.Person,null,Modifier.size(16.dp),tint=colors.primary)
+                    Text(b.spaces.here,color=colors.onPrimaryContainer,fontSize=13.sp,fontWeight=FontWeight.Medium)
+                }
+                Spacer(Modifier.weight(1f))
+            }
+            if (showLabel) {
+                TextButton(onClick=b::checkUpdates) { Text("檢查更新", fontSize=14.sp) }
+            } else Tool(icons.SystemUpdate,"檢查更新", b::checkUpdates)
+            Tool(icons.Info,"使用說明") { b.page=DialogPage.INFO }
         }
-        Spacer(Modifier.weight(1f))
-        Tool(icons.Info,"使用說明") { b.page=DialogPage.INFO }
     }
 }
 
@@ -123,6 +138,7 @@ fun Header(a:MainActivity,b: Box, compact: Boolean) {
                 if (b.location!=b.root) Tool(Icons.AutoMirrored.Rounded.ArrowBack,"上一層"){b.navigate(b.location.parentFile!!)}
                 if (compact) Tool(icons.FolderShared,"天台資料夾"){a.showHub()}
                 Text(b.shortPath,Modifier.weight(1f),fontSize=19.sp,fontWeight=FontWeight.Bold,maxLines=1,overflow=TextOverflow.Ellipsis)
+                if (compact && b.location == b.root) Tool(icons.SystemUpdate,"檢查更新",b::checkUpdates)
                 Tool(icons.Search,"搜尋"){b.searching=true}
                 Box {
                     Tool(Icons.AutoMirrored.Rounded.Sort,"排序"){sorting=true}

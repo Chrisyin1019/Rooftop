@@ -18,6 +18,8 @@ if grep -E "^application-label-" <<< "$badging" | grep -v ":'天台'$"; then exi
 permissions=$("$tools/aapt" dump permissions "$apk")
 printf '%s\n' "$permissions"
 test "$(printf '%s\n' "$permissions" | grep '^uses-permission:' | sort)" = "uses-permission: name='android.permission.INTERACT_ACROSS_PROFILES'
+uses-permission: name='android.permission.INTERNET'
+uses-permission: name='android.permission.REQUEST_INSTALL_PACKAGES'
 uses-permission: name='tw.chris.duobox.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION'
 uses-permission: name='tw.chris.duobox.HUB'"
 "$tools/aapt" dump xmltree "$apk" AndroidManifest.xml | grep -F 'android.intent.action.SEND'

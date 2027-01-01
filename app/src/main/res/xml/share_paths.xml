@@ -1,1 +1,5 @@
-<paths><files-path name="items" path="box/" /><files-path name="relay" path="staging/relay/"/></paths>
+<paths>
+    <files-path name="items" path="box/" />
+    <files-path name="relay" path="staging/relay/" />
+    <cache-path name="updates" path="updates/" />
+</paths>

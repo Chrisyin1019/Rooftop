@@ -4,9 +4,11 @@
 
 **Android 跨 Work Profile 分享，無需 ADB 授權、免 Root。** 天台可接收跨 Profile 分享的照片、影片、文件和文字。從個人相簿傳照片到工作設定檔，或把工作空間的 PDF 帶回個人空間，都能在同一支手機上完成。
 
-[天台介紹與操作教學](https://chrisyin1019.github.io/Rooftop/)　·　**[下載天台 APK](https://github.com/Chrisyin1019/Rooftop/releases/download/v1.3.1/TianTai-1.3.1.apk)**　·　[最新版本與校驗碼](https://github.com/Chrisyin1019/Rooftop/releases/latest)　·　[使用與權限](docs/guide.md)　·　[建置](docs/build.md)
+[天台介紹與操作教學](https://chrisyin1019.github.io/Rooftop/)　·　**[下載天台 APK](https://github.com/Chrisyin1019/Rooftop/releases/download/v1.4.0/TianTai-1.4.0.apk)**　·　[最新版本與校驗碼](https://github.com/Chrisyin1019/Rooftop/releases/latest)　·　[使用與權限](docs/guide.md)　·　[建置](docs/build.md)
 
-Android 11 以上，支援 ARM64、x86-64、Android 16 全螢幕與橫向雙欄。天台不要求網路或所有檔案存取權限。
+Android 11 以上，支援 ARM64、x86-64、Android 16 全螢幕與橫向雙欄。傳檔和壓縮在本機完成，無需「所有檔案存取權」。
+
+**已安裝天台？** 從 1.4.0 起，在首頁按「[檢查更新](docs/guide.md#檢查更新)」就能查看 GitHub 正式版的更新內容，再決定是否下載。使用舊版請先用上方 APK 覆蓋安裝一次，保留原有資料。
 
 [English](https://chrisyin1019.github.io/Rooftop/en/) · **TianTai** (天台) supports Android work profile file sharing with Shelter. Send files between personal and work profiles in either direction. No ADB or root required. Cross-profile sharing depends on your device policy.
 
